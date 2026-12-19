@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+body {
+  background-color: #081224;
+  color: #261813;
+  font-family: var(--font-sans);
+}
+
+.cielo-polo-norte {
+  background-color: #091529;
+  background-image:
+    radial-gradient(ellipse at 78% 12%, rgba(25, 92, 66, 0.36) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 22%, rgba(229, 193, 88, 0.12) 0%, transparent 45%),
+    linear-gradient(180deg, #071122 0%, #0f2342 52%, #19385a 100%);
+}
+
+.borde-postal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #6e1118 0px,
+    #6e1118 12px,
+    #fbf5e8 12px,
+    #fbf5e8 18px,
+    #133828 18px,
+    #133828 30px,
+    #c59b38 30px,
+    #c59b38 36px,
+    #fbf5e8 36px,
+    #fbf5e8 42px
+  );
+}
+
+.postal-perforada {
+  position: relative;
+  background-color: #fffdf7;
+  background-image:
+    radial-gradient(circle at 0 8px, #f4e8d1 4px, transparent 4.5px),
+    radial-gradient(circle at 100% 8px, #f4e8d1 4px, transparent 4.5px);
+  background-size: 100% 16px;
+}
+
+.sello-postal {
+  border: 2px dashed #6e1118;
+  box-shadow: 0 0 0 3px #fffdf7, 0 0 0 4px rgba(197, 155, 56, 0.75);
+}
+
+.fuente-manuscrita {
+  font-family: "Segoe Script", "Lucida Handwriting", "Bradley Hand", "Apple Chancery", cursive;
+}
+
+@keyframes caer-nieve {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-8px, 105vh, 0);
+  }
+}
+
+.copo-nieve {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+  will-change: transform;
+  animation-name: caer-nieve;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copo-nieve,
+  .trineo-volador,
+  .regalo-cayendo,
+  .nino-animado,
+  .padre-animado,
+  .brazo-saludando,
+  .carta-entrando-loop,
+  .solapa-sobre-loop,
+  .sobre-viajando-loop,
+  .bandera-buzon-loop,
+  .bandera-buzon-arriba,
+  .rodolfo-saltando {
+    animation: none;
+  }
+  .copo-nieve,
+  .trineo-volador,
+  .regalo-cayendo {
+    display: none;
+  }
+}
+
+@keyframes volar-trineo {
+  /* Pasada 1: diagonal de abajo-izquierda hacia arriba-derecha */
+  0% {
+    transform: translate3d(-240px, 62vh, 0) scaleX(1) rotate(-10deg);
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.65;
+  }
+  21% {
+    opacity: 0.65;
+  }
+  24% {
+    transform: translate3d(104vw, 4vh, 0) scaleX(1) rotate(-10deg);
+    opacity: 0;
+  }
+
+  /* Pasada 2: diagonal de arriba-derecha hacia abajo-izquierda */
+  25% {
+    transform: translate3d(104vw, 10vh, 0) scaleX(-1) rotate(-9deg);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.65;
+  }
+  46% {
+    opacity: 0.65;
+  }
+  49% {
+    transform: translate3d(-240px, 66vh, 0) scaleX(-1) rotate(-9deg);
+    opacity: 0;
+  }
+
+  /* Pasada 3: arco suave de izquierda a derecha */
+  50% {
+    transform: translate3d(-240px, 42vh, 0) scaleX(1) rotate(5deg);
+    opacity: 0;
+  }
+  53% {
+    opacity: 0.65;
+  }
+  62% {
+    transform: translate3d(46vw, 62vh, 0) scaleX(1) rotate(-4deg);
+  }
+  71% {
+    opacity: 0.65;
+  }
+  74% {
+    transform: translate3d(104vw, 26vh, 0) scaleX(1) rotate(-8deg);
+    opacity: 0;
+  }
+
+  /* Pasada 4: curva de derecha a izquierda */
+  75% {
+    transform: translate3d(104vw, 56vh, 0) scaleX(-1) rotate(6deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.65;
+  }
+  87% {
+    transform: translate3d(48vw, 8vh, 0) scaleX(-1) rotate(-3deg);
+  }
+  96% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-240px, 24vh, 0) scaleX(-1) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+.trineo-volador {
+  will-change: transform, opacity;
+  animation: volar-trineo 64s linear infinite;
+}
+
+@keyframes caer-regalo {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-34px, 150px, 0) rotate(36deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.regalo-cayendo {
+  will-change: transform, opacity;
+  animation: caer-regalo 3.8s ease-in infinite;
+}
+
+.regalo-1 {
+  animation-delay: 0s;
+}
+
+.regalo-2 {
+  animation-delay: 1.3s;
+}
+
+.regalo-3 {
+  animation-delay: 2.6s;
+}
+
+@keyframes salto-nino {
+  0%,
+  72%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  78% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+  84% {
+    transform: translate3d(0, 0, 0);
+  }
+  90% {
+    transform: translate3d(0, -2.5px, 0);
+  }
+}
+
+@keyframes balanceo-padre {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes saludar-brazo {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+.nino-animado {
+  will-change: transform;
+  animation: salto-nino 4.5s ease-in-out infinite;
+}
+
+.padre-animado {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  will-change: transform;
+  animation: balanceo-padre 5s ease-in-out infinite;
+}
+
+.brazo-saludando {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  will-change: transform;
+  animation: saludar-brazo 2.6s ease-in-out infinite;
+}
+
+@keyframes meter-carta-loop {
+  0% {
+    transform: translate3d(0, -18px, 0);
+    opacity: 1;
+  }
+  28% {
+    transform: translate3d(0, 34px, 0);
+    opacity: 1;
+  }
+  34%,
+  100% {
+    transform: translate3d(0, 34px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes cerrar-solapa-loop {
+  0%,
+  26% {
+    transform: scaleY(-0.85);
+    opacity: 0.7;
+  }
+  45%,
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes depositar-sobre-loop {
+  0%,
+  48% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  68% {
+    transform: translate3d(125px, -14px, 0) scale(0.72);
+    opacity: 1;
+  }
+  82% {
+    transform: translate3d(172px, -6px, 0) scale(0.42);
+    opacity: 0.9;
+  }
+  88%,
+  100% {
+    transform: translate3d(178px, 2px, 0) scale(0.28);
+    opacity: 0;
+  }
+}
+
+@keyframes subir-bandera-loop {
+  0%,
+  78%,
+  100% {
+    transform: rotate(28deg);
+  }
+  86%,
+  96% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes entrar-al-buzon {
+  0% {
+    transform: translate3d(90px, -10px, 0) scale(0.78);
+    opacity: 1;
+  }
+  60% {
+    transform: translate3d(165px, -6px, 0) scale(0.45);
+    opacity: 0.9;
+  }
+  85%,
+  100% {
+    transform: translate3d(178px, 2px, 0) scale(0.28);
+    opacity: 0;
+  }
+}
+
+@keyframes subir-bandera {
+  0% {
+    transform: rotate(28deg);
+  }
+  65%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.carta-entrando-loop {
+  will-change: transform, opacity;
+  animation: meter-carta-loop 2.6s ease-in-out infinite;
+}
+
+.solapa-sobre-loop {
+  transform-box: fill-box;
+  transform-origin: top center;
+  will-change: transform, opacity;
+  animation: cerrar-solapa-loop 2.6s ease-in-out infinite;
+}
+
+.sobre-viajando-loop {
+  transform-box: fill-box;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: depositar-sobre-loop 2.6s ease-in-out infinite;
+}
+
+.bandera-buzon-loop {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  will-change: transform;
+  animation: subir-bandera-loop 2.6s ease-out infinite;
+}
+
+.sobre-entrando-buzon {
+  transform-box: fill-box;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: entrar-al-buzon 0.8s ease-in forwards;
+}
+
+.bandera-buzon-arriba {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  will-change: transform;
+  animation: subir-bandera 0.7s ease-out forwards;
+}
+
+@keyframes salto-rodolfo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  30% {
+    transform: translate3d(0, -16px, 0) rotate(-4deg);
+  }
+  55% {
+    transform: translate3d(0, 0, 0) rotate(1deg);
+  }
+  75% {
+    transform: translate3d(0, -9px, 0) rotate(-2deg);
+  }
+}
+
+.rodolfo-saltando {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  will-change: transform;
+  animation: salto-rodolfo 1.15s ease-in-out infinite;
+}
